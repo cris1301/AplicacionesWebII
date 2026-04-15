@@ -1,80 +1,115 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func main() {
-	fmt.Println(" hola calculadora")
 
-	var historial []string
-	contador := 0
-	var continuar string
+	fmt.Println("==== CALCULADORA CIENTÍFICA v1.0 ====")
 
+	// Variables para historial
+	var historial string
+	var contador int = 0
+
+	// Bucle principal
 	for {
-		var a, b int
-		var op string
 
+		var a, b float64
+		var operacion string
+
+		// Entrada de datos
 		fmt.Print("Ingresa el primer número: ")
-		fmt.Scanln(&a)
+		fmt.Scan(&a)
 
 		fmt.Print("Ingresa el segundo número: ")
-		fmt.Scanln(&b)
+		fmt.Scan(&b)
 
 		fmt.Print("Ingresa la operación (+, -, *, /, ^, !): ")
-		fmt.Scanln(&op)
+		fmt.Scan(&operacion)
 
-		var resultadoStr string
+		var resultado float64
+		var operacionTexto string
 
-		switch op {
+		// Switch para operaciones
+		switch operacion {
+
 		case "+":
-			resultadoStr = fmt.Sprintf("%d + %d = %d", a, b, a+b)
+			resultado = a + b
+			operacionTexto = fmt.Sprintf("%.2f + %.2f = %.2f", a, b, resultado)
+
 		case "-":
-			resultadoStr = fmt.Sprintf("%d - %d = %d", a, b, a-b)
+			resultado = a - b
+			operacionTexto = fmt.Sprintf("%.2f - %.2f = %.2f", a, b, resultado)
+
 		case "*":
-			resultadoStr = fmt.Sprintf("%d * %d = %d", a, b, a*b)
+			resultado = a * b
+			operacionTexto = fmt.Sprintf("%.2f * %.2f = %.2f", a, b, resultado)
+
 		case "/":
 			if b == 0 {
-				resultadoStr = "Error: división por cero no permitida"
-			} else {
-				div := float64(a) / float64(b)
-				resultadoStr = fmt.Sprintf("%d / %d = %.2f", a, b, div)
+				fmt.Println("Error: no se puede dividir entre cero")
+				continue
 			}
+			resultado = a / b
+			operacionTexto = fmt.Sprintf("%.2f / %.2f = %.2f", a, b, resultado)
+
 		case "^":
-			resultado := 1
-			for i := 0; i < b; i++ {
+			// Potencia con for
+			resultado = 1
+			exponente := int(b)
+
+			for i := 0; i < exponente; i++ {
 				resultado *= a
 			}
-			resultadoStr = fmt.Sprintf("%d ^ %d = %d", a, b, resultado)
+
+			operacionTexto = fmt.Sprintf("%.2f ^ %d = %.2f", a, exponente, resultado)
+
 		case "!":
-			if a < 0 {
-				resultadoStr = "Error: factorial no definido para números negativos"
-			} else {
-				resultado := 1
-				for i := 1; i <= a; i++ {
-					resultado *= i
-				}
-				resultadoStr = fmt.Sprintf("%d! = %d", a, resultado)
+			// Factorial
+			n := int(a)
+
+			if n < 0 {
+				fmt.Println("Error: factorial de número negativo no existe")
+				continue
 			}
+
+			if n == 0 {
+				resultado = 1
+			} else {
+				resultado = 1
+				for i := 1; i <= n; i++ {
+					resultado *= float64(i)
+				}
+			}
+
+			operacionTexto = fmt.Sprintf("%d ! = %.0f", n, resultado)
+
 		default:
-			resultadoStr = "Operación no válida. Usa +, -, *, /, ^, !"
+			fmt.Println("Error: operación no reconocida")
+			continue
 		}
 
-		fmt.Println("Resultado:", resultadoStr)
+		// Mostrar resultado
+		fmt.Println("Resultado:", operacionTexto)
 
-		historial = append(historial, resultadoStr)
+		// Guardar historial
 		contador++
+		historial += fmt.Sprintf("%d) %s\n", contador, operacionTexto)
 
+		// Preguntar si continúa
+		var opcion string
 		fmt.Print("¿Otra operación? (s/n): ")
-		fmt.Scanln(&continuar)
+		fmt.Scan(&opcion)
 
-		if continuar == "n" {
+		if opcion != "s" {
 			break
 		}
 	}
 
-	fmt.Println("==== HISTORIAL DE OPERACIONES ====")
-	for i, op := range historial {
-		fmt.Printf("%d) %s\n", i+1, op)
-	}
+	// Mostrar historial
+	fmt.Println("\n==== HISTORIAL DE OPERACIONES ====")
+	fmt.Print(historial)
 	fmt.Printf("Total de operaciones realizadas: %d\n", contador)
 	fmt.Println("¡Hasta luego!")
 }

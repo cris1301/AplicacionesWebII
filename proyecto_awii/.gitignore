@@ -1,0 +1,22 @@
+# Binarios
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Archivos compilados
+*.test
+*.out
+
+# Dependencias
+vendor/
+
+# Variables de entorno
+.env
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store

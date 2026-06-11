@@ -7,5 +7,4 @@ type Turno struct {
 	Fecha            string `json:"fecha"`
 	Estado           string `json:"estado"`
 	DuracionEstimada int    `json:"duracion_estimada"`
-	TallerID         uint   `json:"taller_id"`
 }
